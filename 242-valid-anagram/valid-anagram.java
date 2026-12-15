@@ -1,19 +1,23 @@
 class Solution {
     public boolean isAnagram(String s, String t) {
-        HashMap<Character,Integer> map = new HashMap<>();
-        for(char c:s.toCharArray()){
-            map.put(c,map.getOrDefault(c,0)+1);
+       int freq[] = new int[26];
+       if (s.length() != t.length()) {
+            return false;
         }
-        for(char ch :t.toCharArray()){
-            map.put(ch,map.getOrDefault(ch,0)-1);
-            if(map.get(ch)==0){
-                map.remove(ch);
-            }
+       for(char c:s.toCharArray()){
+        int v = (int) c -'a';
+        freq[v]++;
+       }
+        for(char c:t.toCharArray()){
+        int v = (int) c -'a';
+              freq[v]--;
+       }
+       for(int i =0;i<26;i++){
+        if(freq[i]>=1){
+            return false;
         }
-        if(map.isEmpty())
-        {
-            return true;
-        }
-        return false;
+       }
+       return true;
+
     }
 }
