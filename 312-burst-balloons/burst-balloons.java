@@ -5,14 +5,24 @@ class Solution {
         a[0]=a[n+1]=1;
         System.arraycopy(nums,0,a,1,n);
         int[][] dp = new int[n+2][n+2];
-        for(int i = n;i>=1;i--){
-            for(int j = i;j<=n;j++){
-                for(int k = i;k<=j;k++){
-                    int coins = dp[i][k-1]+dp[k+1][j]+(a[k]*a[i-1]*a[j+1]);
-                    dp[i][j] = Math.max(coins,dp[i][j]);
-                }
-            }
+        for (int len = 1; len <= n; len++) {
+
+    for (int left = 1; left <= n - len + 1; left++) {
+
+        int right = left + len - 1;
+
+        for (int k = left; k <= right; k++) {
+
+            int coins =
+                a[left - 1] * a[k] * a[right + 1]
+                + dp[left][k - 1]
+                + dp[k + 1][right];
+
+            dp[left][right] =
+                Math.max(dp[left][right], coins);
         }
+    }
+}
         return dp[1][n];
 
     }
